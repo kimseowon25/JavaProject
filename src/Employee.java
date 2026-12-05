@@ -1,23 +1,25 @@
+// 직원 한 명의 정보를 담는 클래스(설계도)이고, new Employee(..)로 만들면 직원 한 명이 생긴다.
 public class Employee {
-    // 직원의 정보(상태). private으로 숨겨서 외부에서 마음대로 못 바꾸게 한다.
-    private String id;          // 사번
-    private String name;        // 이름
-    private String department;  // 부서
-    private int totalLeave;     // 총 연차 일수
-    private int usedLeave;      // 사용한 연차 일수
+    // ===== 상태(변수): 직원이 가진 정보이고, 밖에서 마음대로 바꾸지 못하게 모두 private으로 숨겼다. =====
+    private String id;          // 직원을 구분하는 번호(사번)를 저장한다.
+    private String name;        // 직원의 이름을 저장한다.
+    private String department;  // 직원이 속한 부서를 저장한다.
+    private int totalLeave;     // 직원이 받은 전체 연차 일수를 저장한다.
+    private int usedLeave;      // 직원이 지금까지 사용한 연차 일수를 저장한다.
 
-    // 생성자: 객체를 만들 때 값을 넣어준다. 처음엔 사용한 연차가 0이다.
+    // ===== 생성자: 객체를 만들 때(new) 실행되어 상태(변수)의 처음 값을 정한다. =====
     public Employee(String id, String name, String department, int totalLeave) {
-        this.id = id;
-        this.name = name;
-        this.department = department;
-        this.totalLeave = totalLeave;
-        this.usedLeave = 0;
+        this.id = id;                       // this.id는 이 객체의 변수이고, id는 전달받은 값이다.
+        this.name = name;                   // 전달받은 이름을 이 객체의 name에 저장한다.
+        this.department = department;       // 전달받은 부서를 이 객체의 department에 저장한다.
+        this.totalLeave = totalLeave;       // 전달받은 총 연차를 이 객체의 totalLeave에 저장한다.
+        this.usedLeave = 0;                 // 새 직원은 아직 연차를 쓰지 않았으니 0으로 시작한다.
     }
-    // private 변수는 밖에서 못 읽으니까 getter 메서드로 값을 알려준다.
-    public String getId() { return id; }
-    public String getName() { return name; }
-    public String getDepartment() { return department; }
-    public int getTotalLeave() { return totalLeave; }
-    public int getUsedLeave() { return usedLeave; }
+
+    // ===== 행위(메서드): getter는 private 변수의 값을 밖에서 읽을 수 있게 알려주는 메서드이다. =====
+    public String getId() { return id; }                    // 사번을 알려준다.
+    public String getName() { return name; }                // 이름을 알려준다.
+    public String getDepartment() { return department; }    // 부서를 알려준다.
+    public int getTotalLeave() { return totalLeave; }       // 총 연차 일수를 알려준다.
+    public int getUsedLeave() { return usedLeave; }         // 사용한 연차 일수를 알려준다.
 }
