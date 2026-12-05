@@ -14,4 +14,10 @@ public class Employee {
         this.totalLeave = totalLeave;
         this.usedLeave = 0;
     }
+    // private 변수는 밖에서 못 읽으니까 getter 메서드로 값을 알려준다.
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public String getDepartment() { return department; }
+    public int getTotalLeave() { return totalLeave; }
+    public int getUsedLeave() { return usedLeave; }
 }
