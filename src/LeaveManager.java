@@ -1,2 +1,4 @@
-public class LeaveManager {
+public class LeaveManager
+{
+
 }
