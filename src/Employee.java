@@ -28,8 +28,12 @@ public class Employee {
         return totalLeave - usedLeave;   // 남은 연차 일수 값
     }
 
-    // 연차를 사용한다. 사용한 연차 일수를 days만큼 늘린다.
-    public void useLeave(int days) {
+    // 연차를 사용한다. 성공하면 true, 규칙에 어긋나면 false를 돌려준다.
+    public boolean useLeave(int days) {
+        if (days <= 0 || days > getRemainingLeave()) {
+            return false;   // 0일 이하이거나 잔여 연차보다 많으면 사용하지 않는다.
+        }
         usedLeave = usedLeave + days;
+        return true;
     }
 }
