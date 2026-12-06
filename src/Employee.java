@@ -45,4 +45,9 @@ public class Employee {
         usedLeave = usedLeave - days;
         return true;
     }
+    // === 행위(메서드): 직원 정보를 한 줄의 문자열로 만들어 돌려준다. ===
+    public String toString() {
+        return "[" + id + "] " + name + " (" + department + ") " + "총 " + totalLeave + "일 / 사용 " + usedLeave + "일 / 잔여 " + getRemainingLeave() + "일";
+        // 사번, 이름, 부서, 총 연차, 사용한 연차를 이어 붙이고, 잔여 연차는 위의 메서드로 계산해서 붙인다.
+    }
 }
