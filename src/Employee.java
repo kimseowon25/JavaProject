@@ -36,4 +36,9 @@ public class Employee {
         usedLeave = usedLeave + days;
         return true;
     }
+
+    // 취소된 연차를 되돌려준다. 사용한 연차 일수를 days만큼 줄인다.
+    public void restoreLeave(int days) {
+        usedLeave = usedLeave - days;
+    }
 }
