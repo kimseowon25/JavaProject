@@ -37,8 +37,12 @@ public class Employee {
         return true;
     }
 
-    // 취소된 연차를 되돌려준다. 사용한 연차 일수를 days만큼 줄인다.
-    public void restoreLeave(int days) {
+    // 취소된 연차를 되돌려준다. 성공하면 true, 규칙에 어긋나면 false를 돌려준다.
+    public boolean restoreLeave(int days) {
+        if (days <= 0 || days > usedLeave) {
+            return false;   // 0일 이하이거나 사용한 연차보다 많으면 복구하지 않는다.
+        }
         usedLeave = usedLeave - days;
+        return true;
     }
 }
