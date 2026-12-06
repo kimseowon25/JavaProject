@@ -27,4 +27,9 @@ public class Employee {
     public int getRemainingLeave() {
         return totalLeave - usedLeave;   // 남은 연차 일수 값
     }
+
+    // 연차를 사용한다. 사용한 연차 일수를 days만큼 늘린다.
+    public void useLeave(int days) {
+        usedLeave = usedLeave + days;
+    }
 }
