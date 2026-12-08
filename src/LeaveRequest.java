@@ -9,4 +9,14 @@ public class LeaveRequest {
     private LocalDate endDate;    // 연차가 끝나는 날짜를 저장한다.
     private int days;             // 신청한 연차 일수를 저장한다.
     private String status;        // 신청의 처리 상태(대기, 승인, 반려, 취소)를 저장한다.
+
+    // === 생성자: 신청을 만들 때(new) 실행되어 상태(변수)의 처음 값을 정한다. ===
+    public LeaveRequest(int requestId, String employeeId, LocalDate startDate, LocalDate endDate) {
+        this.requestId = requestId;         // this.requestId는 이 객체의 변수이고, requestId는 전달받은 값이다.
+        this.employeeId = employeeId;       // 전달받은 사번을 이 객체의 employeeId에 저장한다.
+        this.startDate = startDate;         // 전달받은 시작일을 이 객체의 startDate에 저장한다.
+        this.endDate = endDate;             // 전달받은 종료일을 이 객체의 endDate에 저장한다.
+        this.days = (int) (endDate.toEpochDay() - startDate.toEpochDay()) + 1;   // 날짜를 숫자로 바꿔 빼면 날짜 차이가 나오고, 시작일도 하루로 세어 1을 더한다.
+        this.status = "대기";                // 새로 신청하면 아직 처리 전이니 "대기"로 시작한다.
+    }
 }
